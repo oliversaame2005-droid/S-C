@@ -1,103 +1,97 @@
-const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19L19 5M5 5h14v14"/></svg>';
-// One source for names, prices, and inclusions across cards and consultation previews.
-const products = [
-  { id: 'personal', name: '1-on-1 S&C Coaching', section: 'in-person', price: '€45 / session', meta: '60 MINUTES · IN PERSON', image: 'https://images.pexels.com/photos/5327530/pexels-photo-5327530.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Athlete performing a barbell squat in the gym', description: 'Individual sessions adapted to your sport, training history, physical abilities, and performance goals.', includes: ['Individual coaching', 'Strength, speed, power, and movement development', 'Exercise technique instruction', 'Progressive training', 'Training adapted to sporting demands'] },
-  { id: 'group', name: 'Small Group S&C Coaching', section: 'in-person', price: '€25 / athlete / session', meta: '2–4 ATHLETES · IN PERSON', image: 'https://images.pexels.com/photos/14623748/pexels-photo-14623748.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Three athletes training together in a gym', description: 'Supervised training for 2–4 athletes with similar physical development needs.', includes: ['Structured group sessions', 'Individual technique feedback', 'Strength and explosive power development', 'Athletic movement and conditioning', 'Progressive programming'] },
-  { id: 'performance-online', name: 'Performance Online', section: 'monthly', price: '€119 / month', meta: 'ONLINE COACHING', description: 'Individual programming and ongoing remote guidance for athletes training independently.', includes: ['Individualized sport-specific training program', 'Weekly training and workload review', 'Adjustments around team training and competitions', 'Exercise video feedback (up to 2 submissions/week)', 'Monthly progress review', 'Ongoing coaching communication'] },
-  { id: 'hybrid', name: 'Performance Hybrid', section: 'monthly', price: '€199 / month', meta: 'ONLINE + 2 IN-PERSON SESSIONS / MONTH', flagship: true, description: 'Ongoing online coaching with regular in-person support for technique and physical development.', includes: ['Everything in Performance Online', '2 individual in-person sessions per month', 'In-person technique coaching', 'Initial physical performance assessment', 'Progress testing approximately every 8–12 weeks'] },
-  { id: 'elite', name: 'Performance Elite', section: 'monthly', price: '€299 / month', meta: 'ONLINE + 4 IN-PERSON SESSIONS / MONTH', description: 'The highest level of individual support, with more in-person sessions and priority feedback.', includes: ['Everything in Performance Online', '4 individual in-person sessions per month', 'Priority coaching feedback', 'Individual physical development roadmap', 'Regular performance tracking and reviews'] },
-  { id: 'football', name: 'Football Performance Program', section: 'plans', planned: true, price: '€59 / program', image: 'https://images.pexels.com/photos/918798/pexels-photo-918798.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Footballer kicking the ball during a match', description: 'Physical preparation for football.', includes: ['Strength and power', 'Acceleration and deceleration', 'Change of direction', 'Conditioning'] },
-  { id: 'basketball', name: 'Basketball Performance Program', section: 'plans', planned: true, price: '€59 / program', image: 'https://images.pexels.com/photos/32877408/pexels-photo-32877408.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Basketball player jumping to dunk indoors', description: 'Physical preparation for basketball.', includes: ['Lower-body strength', 'Jumping and landing capacity', 'Acceleration and change of direction', 'Explosive power'] },
-  { id: 'volleyball', name: 'Volleyball Performance Program', section: 'plans', planned: true, price: '€59 / program', image: 'https://images.pexels.com/photos/6203594/pexels-photo-6203594.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Volleyball players jumping for the ball at the net', description: 'Physical preparation for volleyball.', includes: ['Strength and jumping performance', 'Landing mechanics', 'Explosive power', 'Shoulder preparation'] }
-];
-const getProduct = id => products.find(p => p.id === id);
-const main = document.querySelector('#main');
-const pageName = () => location.hash.slice(1).split('/')[0] || 'home';
-const selectedId = () => location.hash.slice(1).split('/')[1] || '';
-const consultationLink = id => '#contact/' + id;
-function card(p) {
-  const monthly = p.section === 'monthly';
-  return `<article class="card ${monthly ? 'package-card' : ''} ${p.flagship ? 'flagship' : ''} ${p.id === 'elite' ? 'elite-package' : ''}" data-service="${p.id}">${!monthly ? `<div class="card-image"><img src="${p.image}" alt="${p.imageAlt}" loading="lazy"></div>` : ''}<div class="card-body">${monthly ? `<div class="package-position">${p.flagship ? '<span class="flagship-label">FLAGSHIP COACHING</span>' : p.id === 'elite' ? '<span>EXTENDED SUPPORT</span>' : '<span>REMOTE COACHING</span>'}</div>` : ''}<div class="card-meta">${p.meta || 'READY-MADE TRAINING PLAN'}</div><h3>${p.name}</h3><div class="offer-price">${p.price}</div><p>${p.description}</p><ul class="inclusions">${p.includes.map(item => `<li>${item}</li>`).join('')}</ul>${monthly ? '<p class="recurring-note">Recurring monthly coaching · preview only</p>' : p.planned ? '' : '<p class="form-note">Single-session price · preview only</p>'}${p.planned ? '' : `<div class="card-bottom"><a class="button ${p.flagship ? '' : 'outline'}" href="${consultationLink(p.id)}">CONSULTATION PREVIEW ${arrow}</a></div>`}</div></article>`;
+const navigation = document.querySelector('#navigation');
+const navLinks = Array.from(navigation.querySelectorAll('a'));
+const menu = document.querySelector('.menu');
+const mobile = window.matchMedia('(max-width: 560px)');
+
+function setMenu(open) {
+  navigation.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
-function packages() {
-  return `<section class="section offerings-section" id="monthly"><div class="section-heading"><div><div class="eyebrow">MONTHLY PERFORMANCE COACHING</div><h2>Consistent coaching support.</h2></div></div><div class="cards packages-grid">${products.filter(p => p.section === 'monthly').map(card).join('')}</div></section>`;
-}
-function about(full = false) {
-  return `<section class="section about-section ${full ? 'about-profile' : 'about-teaser'}"><div class="about-image portrait-placeholder" role="img" aria-label="Portrait placeholder for Oliver Saame"><div class="portrait-inner"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="32" cy="23" r="10"/><path d="M12 54c0-12 8-20 20-20s20 8 20 20"/><path d="M5 15V5h10M49 5h10v10M59 49v10H49M15 59H5V49"/></svg><span>Oliver Saame</span><small>Portrait to be added</small></div></div><div class="about-copy"><div class="eyebrow">YOUR COACH</div><h2>Oliver Saame.</h2><p>I’m Oliver Saame, a strength & conditioning coach working with competitive athletes across sports.</p>${full ? `<div class="coach-goals"><p>My aim is to develop the physical qualities your sport requires: strength, speed, power, movement, and conditioning. Training is built around your experience, physical abilities, goals, and sporting demands.</p><p>I use an evidence-informed approach: relevant training principles, the athlete’s context, and regular feedback guide programming decisions. A clear plan and appropriate progressions help make training purposeful and understandable.</p><p>Technique instruction and ongoing communication are part of the coaching process. I want athletes to understand their training and contribute to decisions about their development.</p><p>For younger athletes, the emphasis is long-term physical development: building movement skills and gradually developing physical capacity. Training is adapted to the athlete’s stage of development and competition schedule.</p></div>` : '<p>Individualized training, clear technique instruction, and regular feedback to support long-term physical development.</p>'}${full ? `<aside class="qualifications" aria-labelledby="qualifications-heading"><h3 id="qualifications-heading">Qualifications</h3><ul><li><strong>UEFA B Diploma</strong><span>Football coaching</span></li><li><strong>IUSCA Level 2 Certificate in Strength and Conditioning</strong><span>International Universities Strength and Conditioning Association</span></li></ul></aside>` : ''}<a class="text-link" href="${full ? '#contact/discovery' : '#about'}">${full ? 'BOOK A FREE 15-MINUTE CALL' : 'ABOUT THE COACH'} ${arrow}</a></div></section>`;
-}
-const cta = `<section class="cta-section"><div><h2>Free 15-minute consultation.</h2><p>Discuss your sport, training experience, and coaching needs.</p></div><a class="button" href="#contact/discovery">BOOK A FREE 15-MINUTE CALL ${arrow}</a></section>`;
-function coachingOptions() {
-  const options = [
-    ['In-person coaching', 'Individual sessions or supervised small-group training.', '#coaching/in-person'],
-    ['Monthly performance coaching', 'Individual programming, regular reviews, and ongoing coaching support.', '#coaching/monthly'],
-    ['Ready-made training plans', 'Sport-specific programs for independent training.', '#plans']
-  ];
-  return `<section class="section coaching-options"><div class="section-heading"><div><div class="eyebrow">COACHING OPTIONS</div><h2>Support for your training.</h2></div></div><div class="cards">${options.map(([title, body, href]) => `<article class="card option-card"><h3>${title}</h3><p>${body}</p><a class="text-link" href="${href}">EXPLORE ${arrow}</a></article>`).join('')}</div></section>`;
-}
-function home() {
-  return `<section class="hero"><div class="hero-photo" role="img" aria-label="Football athlete accelerating on the training field"></div><div class="hero-content"><div class="eyebrow">SAAME PERFORMANCE</div><h1>Strength &<br>conditioning<br><em class="hero-audience">for competitive athletes</em></h1><p>Individualized coaching to develop strength, speed, power, and physical readiness for your sport.</p><div class="hero-ctas"><a class="button" href="#coaching">EXPLORE COACHING ${arrow}</a><a class="text-link" href="#contact/discovery">BOOK A FREE 15-MINUTE CALL ${arrow}</a></div></div></section>${coachingOptions()}${packages()}${about()}${cta}`;
-}
-function teamMention() {
-  return `<aside class="section team-mention"><div><h3>Coaching for teams & clubs</h3><p>Team physical preparation can be discussed through a consultation preview.</p></div><a class="text-link" href="#contact/team">TEAM CONSULTATION PREVIEW ${arrow}</a></aside>`;
-}
-function coaching() {
-  return `<div class="page-heading"><div class="eyebrow">COACHING</div><h1>Strength & conditioning coaching.</h1><p>Individual sessions, small groups, and ongoing monthly support for competitive athletes.</p></div>${packages()}<section class="section offerings-section" id="in-person"><div class="section-heading"><div><div class="eyebrow">IN-PERSON COACHING</div><h2>Individual & small-group sessions.</h2></div><p>Single-session options. Individual coaching is €45 for 60 minutes; small groups are €25 per athlete, per session.</p></div><div class="cards two-columns">${products.filter(p => p.section === 'in-person').map(card).join('')}</div></section>${teamMention()}${faq()}${cta}`;
-}
-function plans() {
-  return `<div class="page-heading"><div class="eyebrow">READY-MADE TRAINING PLANS</div><h1>Sport-specific training plans.</h1><p>Planned strength and conditioning programs for independent training. The programs are still in development; no completed training plans, purchases, or downloads are available.</p></div><section class="section offerings-section"><div class="cards plan-cards">${products.filter(p => p.section === 'plans').map(card).join('')}</div></section>${cta}`;
-}
-function faq() {
-  return `<section class="faq"><h2>Coaching questions.</h2><details><summary>Which coaching option should I choose?</summary><p>Choose in-person sessions for direct technique coaching. Performance Online provides programming and remote support. Hybrid adds two 60-minute in-person sessions each month; Elite adds four and priority feedback.</p></details><details><summary>How is assessment used in coaching?</summary><p>Assessment considers sporting demands, training history, physical abilities, and goals. Hybrid includes an initial physical performance assessment and progress testing approximately every 8–12 weeks. Assessment guides programming rather than being sold as a standalone service.</p></details><details><summary>Are the monthly packages subscriptions?</summary><p>Online (€119/month), Hybrid (€199/month), and Elite (€299/month) are recurring monthly coaching packages. No billing or subscriptions are activated on this preview website.</p></details><details><summary>Can I book or buy anything now?</summary><p>No. Consultation forms are frontend previews only. They do not send enquiries, store submissions, book appointments, or take payments. Ready-made training plans are coming soon.</p></details></section>`;
-}
-function contact() {
-  const id = selectedId(), chosen = getProduct(id);
-  const options = [{ id: 'discovery', name: 'Free 15-minute discovery call' }, ...products.filter(p => !p.planned), { id: 'team', name: 'Team coaching enquiry' }, { id: 'general', name: 'General enquiry' }];
-  const selected = chosen && !chosen.planned ? id : ['team', 'discovery'].includes(id) ? id : 'general';
-  return `<div class="page-heading"><div class="eyebrow">CONTACT</div><h1>Free 15-minute consultation.</h1><p>Discuss your sport, current training, and coaching needs. Athletes and parents or guardians are welcome.</p></div><section class="form-section"><form id="contact-form"><p class="preview-mode">Preview only — booking and enquiry delivery are currently unavailable.</p><label for="interest">Selected coaching option</label><select id="interest" name="service">${options.map(p => `<option value="${p.id}" ${p.id === selected ? 'selected' : ''}>${p.name}</option>`).join('')}</select><div id="selection-summary" class="selection-summary"></div><label for="requester">Who is enquiring?</label><select id="requester" name="requester"><option value="athlete" ${selected !== 'team' ? 'selected' : ''}>I am the athlete</option><option value="guardian">I am a parent or guardian</option><option value="team" ${selected === 'team' ? 'selected' : ''}>I represent a team or club</option></select><p class="form-note">Parents and guardians: use your own name and email when enquiring for a younger athlete.</p><div class="form-grid"><div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" maxlength="120" placeholder="Your full name"></div><div><label for="email">Your contact email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com"></div><div><label for="sport">Sport</label><input id="sport" name="sport" required maxlength="120" placeholder="Your sport or your team’s sport"></div><div><label for="age">Athlete’s age</label><input id="age" name="age" type="number" min="1" max="120" required placeholder="Age in years"></div></div><p id="team-age-note" class="form-note" hidden>For a team enquiry, enter the age group in your message instead.</p><label for="goals">Main performance goals</label><textarea id="goals" name="goals" required maxlength="4000" placeholder="Your goals, current training, and competition schedule"></textarea><label for="message">Additional message (optional)</label><textarea id="message" name="message" maxlength="4000" placeholder="Anything else you would like Oliver to know"></textarea><p class="form-note">Only share information needed for your enquiry. Please do not include medical records or other sensitive information.</p><button class="button" type="submit">PREVIEW MY REQUEST ${arrow}</button><p id="form-result" role="status"></p><div id="request-preview"></div></form></section>`;
-}
-function selectionSummary() {
-  const select = document.querySelector('#interest'); if (!select) return;
-  const product = getProduct(select.value), summary = document.querySelector('#selection-summary');
-  summary.replaceChildren(); const row = document.createElement('p');
-  if (product) { const name = document.createElement('strong'); name.textContent = product.name; const price = document.createElement('span'); price.textContent = product.price; row.append(name, document.createElement('br'), price); }
-  else row.textContent = select.value === 'discovery' ? 'Free · 15 minutes · preview only' : select.value === 'team' ? 'Team coaching · consultation preview' : 'General coaching consultation';
-  summary.append(row);
-  const team = select.value === 'team'; document.querySelector('#age').required = !team; document.querySelector('label[for="age"]').textContent = team ? 'Athlete’s age (optional for teams)' : 'Athlete’s age'; document.querySelector('#team-age-note').hidden = !team;
-}
-// Preview-only boundary. This function never reads delivery configuration or calls a network service.
-function submitRequest(event) {
-  if (event.target.id !== 'contact-form') return; event.preventDefault();
-  const form = event.target, data = new FormData(form), product = getProduct(data.get('service'));
-  const payload = { service: product ? product.name : data.get('service') === 'discovery' ? 'Free 15-minute discovery call' : data.get('service') === 'team' ? 'Team coaching enquiry' : 'General enquiry', price: product ? product.price : data.get('service') === 'discovery' ? 'Free' : 'To be discussed', requester: { athlete: 'Athlete', guardian: 'Parent or guardian', team: 'Team or club representative' }[data.get('requester')], name: data.get('name'), email: data.get('email'), sport: data.get('sport'), age: data.get('age'), goals: data.get('goals'), message: data.get('message') };
-  form.querySelector('#form-result').textContent = 'Your preview is ready. Nothing has been sent or stored, and no appointment has been booked.';
-  const preview = form.querySelector('#request-preview'); preview.replaceChildren(); const heading = document.createElement('h3'); heading.textContent = 'Your consultation preview'; preview.append(heading);
-  for (const [key, label] of Object.entries({ service: 'Selected coaching option', price: 'Price', requester: 'Who is enquiring?', name: 'Your name', email: 'Your contact email', sport: 'Sport', age: 'Athlete’s age', goals: 'Main performance goals', message: 'Additional message (optional)' })) {
-    if (!payload[key]) continue; const row = document.createElement('p'), title = document.createElement('strong'), value = document.createElement('span'); title.textContent = label; value.textContent = payload[key]; if (['name', 'email', 'sport', 'age', 'goals', 'message'].includes(key)) value.dataset.noTranslate = ''; row.append(title, document.createElement('br'), value); preview.append(row);
+
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') === 'false';
+  setMenu(open);
+  if (open) navLinks[0].focus();
+});
+mobile.addEventListener('change', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  menu.focus();
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('header') || event.target.closest('header a')) setMenu(false);
+});
+
+function updateNavigation() {
+  const [page, detail] = location.hash.slice(1).split('/');
+  const legacyPages = ['plans', 'programs', 'shop'];
+  let destination;
+
+  if (legacyPages.includes(page)) destination = detail === 'team' ? 'contact' : 'coaching';
+  if (detail && (page === 'coaching' || page === 'contact')) {
+    destination = page === 'coaching' && detail === 'process' ? 'process' : page;
   }
+
+  if (destination) {
+    history.replaceState(null, '', '#' + destination);
+    document.getElementById(destination).scrollIntoView();
+  }
+
+  const active = destination || (page === 'main' ? 'home' : page) || 'home';
+  for (const link of navLinks) {
+    if (link.hash === '#' + active || (active === 'process' && link.hash === '#coaching')) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+  setMenu(false);
 }
-function canonicalHash() {
-  const page = pageName(), detail = selectedId();
-  if (['programs', 'shop'].includes(page)) return detail === 'team' ? '#contact/team' : detail === 'individual' || page === 'shop' && !['monthly', 'coaching'].includes(detail) ? '#plans' : detail === 'monthly' ? '#coaching/monthly' : '#coaching';
-  if (page === 'coaching' && detail === 'process') return '#coaching';
-  if (page === 'contact') { if (['individual', 'assessment'].includes(detail) || detail.startsWith('digital-')) return detail === 'assessment' ? '#coaching' : '#plans'; if (detail === 'online') return '#contact/performance-online'; }
-  return null;
-}
-function render() {
-  const page = pageName();
-  main.innerHTML = page === 'home' ? home() : page === 'coaching' ? coaching() : page === 'plans' ? plans() : page === 'about' ? `<div class="page-heading"><div class="eyebrow">MEET YOUR COACH</div><h1>Meet Oliver Saame.</h1></div>${about(true)}${cta}` : page === 'contact' ? contact() : `<div class="page-heading"><h1>Page not found.</h1><p>Choose a page from the navigation or return home.</p><a class="button" href="#home">RETURN HOME ${arrow}</a></div>`;
-  if (page === 'contact') selectionSummary();
-  document.querySelectorAll('nav a').forEach(a => { const active = a.hash === '#' + page; a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
+navigation.closest('header').classList.add('menu-enabled');
+
+// Local preview only. The disabled fieldset in the HTML prevents a native
+// submission until this handler is installed, including when scripts fail.
+const form = document.querySelector('#contact-form');
+const preview = document.querySelector('#request-preview');
+const previewFields = document.querySelector('#preview-fields');
+const previewGuardian = document.querySelector('#preview-guardian');
+const result = document.querySelector('#form-result');
+const previewLabels = {
+  name: 'Nimi',
+  email: 'E-posti aadress',
+  sport: 'Spordiala',
+  age: 'Sportlase vanus',
+  message: 'Mida soovid arendada? (vabatahtlik)'
+};
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  previewFields.replaceChildren();
+
+  for (const [field, label] of Object.entries(previewLabels)) {
+    const value = data.get(field)?.trim();
+    if (!value) continue;
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const description = document.createElement('dd');
+    description.dataset.noTranslate = '';
+    description.textContent = value;
+    previewFields.append(term, description);
+  }
+
+  previewGuardian.hidden = !data.has('guardian');
+  preview.hidden = false;
+  result.textContent = 'Päringut ei saadetud. Saatmiseks kasuta ülalolevat e-posti aadressi.';
   localize();
-}
-function route() {
-  const alias = canonicalHash(); if (alias) { history.replaceState(null, '', alias); }
-  render(); document.querySelector('nav').classList.remove('open'); document.querySelector('.menu').setAttribute('aria-expanded', 'false');
-  const target = pageName() === 'coaching' ? document.getElementById(selectedId()) : null;
-  if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' }); else window.scrollTo({ top: 0, behavior: 'instant' });
-}
-document.addEventListener('change', event => { if (event.target.id === 'interest') { if (event.target.value === 'team') document.querySelector('#requester').value = 'team'; selectionSummary(); } if (event.target.id === 'requester' && event.target.value === 'team') { document.querySelector('#interest').value = 'team'; selectionSummary(); } });
-document.addEventListener('submit', submitRequest);
-document.querySelector('.menu').addEventListener('click', () => { const open = document.querySelector('nav').classList.toggle('open'); document.querySelector('.menu').setAttribute('aria-expanded', String(open)); });
-document.addEventListener('click', event => { if (event.target.closest('main') || event.target.closest('footer')) { document.querySelector('nav').classList.remove('open'); document.querySelector('.menu').setAttribute('aria-expanded', 'false'); } if (event.target.closest('nav a')?.hash === location.hash) { document.querySelector('nav').classList.remove('open'); document.querySelector('.menu').setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') { const wasOpen = document.querySelector('nav').classList.contains('open'); document.querySelector('nav').classList.remove('open'); if (wasOpen) document.querySelector('.menu').focus(); document.querySelector('.menu').setAttribute('aria-expanded', 'false'); } });
-window.addEventListener('hashchange', route); route();
+});
+
+form.addEventListener('input', () => {
+  preview.hidden = true;
+  previewFields.replaceChildren();
+  result.textContent = '';
+});
+form.querySelector('fieldset').disabled = false;

@@ -1,214 +1,114 @@
-// English source content is rendered by app.js; Estonian translations cover the same views and controls.
-const estonian = {
-  "Basketball player jumping to dunk indoors": "Korvpallur saalis pealtpanekuks hüppamas",
-  "Three athletes training together in a gym": "Kolm sportlast jõusaalis koos treenimas",
-  "Athlete performing a barbell squat in the gym": "Sportlane jõusaalis kangiga kükki tegemas",
-  "Footballer kicking the ball during a match": "Jalgpallur mängus palli löömas",
-  "Volleyball players jumping for the ball at the net": "Võrkpallurid võrgu juures palli järele hüppamas",
-  "Home": "Avaleht",
-  "Main navigation": "Peamenüü",
-  "Website language": "Veebilehe keel",
-  "Toggle navigation": "Ava või sulge menüü",
-  "Perform": "Saavuta",
-  "MEET YOUR COACH": "TUTVU TREENERIGA",
-  "/ month": "/ kuu",
-  "All": "Kõik",
-  "Strength": "Jõud",
-  "Performance": "Sooritus",
-  "Coaching": "Juhendamine",
-  "Your name": "Sinu nimi",
-  "you@example.com": "sina@näide.ee",
-  "Athlete Performance": "Sportlik sooritus",
-  "About": "Minust",
-  "Performance Online": "Performance Online",
-  "Performance Hybrid": "Performance Hybrid",
-  "Performance Elite": "Performance Elite",
-  "60 MINUTES · IN PERSON": "60 MINUTIT · KOHAPEAL",
-  "2–4 ATHLETES · IN PERSON": "2–4 SPORTLAST · KOHAPEAL",
-  "€45 / session": "45 € / treening",
-  "€25 / athlete / session": "25 € / sportlane / treening",
-  "€119 / month": "119 € / kuu",
-  "€199 / month": "199 € / kuu",
-  "€299 / month": "299 € / kuu",
-  "Individualized strength and conditioning": "Individuaalne üldkehaline ettevalmistus",
-  "Strength, speed, power, and movement development": "Jõu, kiiruse, plahvatuslikkuse ja liikumisoskuse arendamine",
-  "Exercise video feedback": "Tagasiside harjutusvideotele",
-  "Individualized sport-specific training program": "Individuaalne spordialapõhine treeningkava",
-  "Weekly training and workload review": "Iganädalane treeningute ja koormuse ülevaatus",
-  "Monthly progress review": "Igakuine arengu ülevaatus",
-  "Ongoing coaching communication": "Järjepidev suhtlus treeneriga",
-  "Everything in Performance Online": "Kõik Performance Online’i paketis sisalduv",
-  "2 individual in-person sessions per month": "2 personaalset kohapealset treeningut kuus",
-  "Initial physical performance assessment": "Esmane kehalise võimekuse hindamine",
-  "Progress testing approximately every 8–12 weeks": "Arengu testimine ligikaudu iga 8–12 nädala järel",
-  "4 individual in-person sessions per month": "4 personaalset kohapealset treeningut kuus",
-  "Individual physical development roadmap": "Individuaalne kehalise arengu plaan",
-  "Regular performance tracking and reviews": "Regulaarne soorituse jälgimine ja ülevaatus",
-  "BOOK A FREE 15-MINUTE CALL": "BRONEERI TASUTA 15-MINUTILINE KÕNE",
-  "EXPLORE COACHING": "TUTVU JUHENDAMISEGA",
-  "In-person": "Kohapeal",
-  "Online": "Veebis",
-  "Free 15-minute discovery call": "Tasuta 15-minutiline tutvumiskõne",
-  "General enquiry": "Üldine päring",
-  "Who is enquiring?": "Kes päringu esitab?",
-  "I am the athlete": "Olen sportlane",
-  "I am a parent or guardian": "Olen lapsevanem või eestkostja",
-  "I represent a team or club": "Esindan võistkonda või klubi",
-  "Your contact email": "Sinu kontaktmeil",
-  "Parents and guardians: use your own name and email when enquiring for a younger athlete.": "Lapsevanemad ja eestkostjad: kasutage noore sportlase eest päringut esitades enda nime ja e-posti aadressi.",
-  "Sport": "Spordiala",
-  "Your sport or your team’s sport": "Sinu või sinu võistkonna spordiala",
-  "Athlete’s age": "Sportlase vanus",
-  "Athlete’s age (optional for teams)": "Sportlase vanus (võistkondadele vabatahtlik)",
-  "Age in years": "Vanus aastates",
-  "For a team enquiry, enter the age group in your message instead.": "Võistkonna päringu puhul märgi vanuserühm lisasõnumisse.",
-  "Main performance goals": "Peamised arengueesmärgid",
-  "Additional message (optional)": "Lisasõnum (vabatahtlik)",
-  "Anything else you would like Oliver to know": "Mida soovid veel Oliverile teada anda?",
-  "Only share information needed for your enquiry. Please do not include medical records or other sensitive information.": "Jaga ainult päringu jaoks vajalikku teavet. Ära lisa terviseandmeid ega muud tundlikku teavet.",
-  "PREVIEW MY REQUEST": "VAATA PÄRINGU EELVAADET",
-  "Athlete": "Sportlane",
-  "Parent or guardian": "Lapsevanem või eestkostja",
-  "Team or club representative": "Võistkonna või klubi esindaja",
-  "Free": "Tasuta",
-  "To be discussed": "Kokkuleppel",
-  "Price": "Hind",
-  "YOUR COACH": "SINU TREENER",
-  "I’m Oliver Saame, a strength & conditioning coach working with competitive athletes across sports.": "Olen Oliver Saame, üldkehalise ettevalmistuse treener, kes töötab eri spordialade võistlussportlastega.",
-  "Free 15-minute consultation.": "Tasuta 15-minutiline nõustamine.",
-  "Meet Oliver Saame.": "Tutvu Oliver Saamega.",
-  "COACHING": "JUHENDAMINE",
-  "CONTACT": "KONTAKT",
-  "Strength & conditioning coaching": "Üldkehaline ettevalmistus",
-  "Contact Oliver": "Võta Oliveriga ühendust",
-  "Football athlete accelerating on the training field": "Jalgpallur treeningväljakul kiirendamas",
-  "Portrait placeholder for Oliver Saame": "Oliver Saame portree kohatäide",
-  "Qualifications": "Kvalifikatsioonid",
-  "UEFA B Diploma": "UEFA B diplom",
-  "Football coaching": "Jalgpallitreeneri kvalifikatsioon",
-  "IUSCA Level 2 Certificate in Strength and Conditioning": "IUSCA 2. taseme üldkehalise ettevalmistuse tunnistus",
-  "Monthly coaching": "Kuupõhine juhendamine",
-  "Training Plans": "Treeningkavad",
-  "Contact": "Kontakt",
-  "1-on-1 S&C Coaching": "Personaalne üldkehaline treening",
-  "Small Group S&C Coaching": "Väikegrupi üldkehaline treening",
-  "Individual sessions adapted to your sport, training history, physical abilities, and performance goals.": "Personaalsed treeningud, mis lähtuvad sinu spordialast, treeningkogemusest, kehalistest võimetest ja soorituseesmärkidest.",
-  "Individual coaching": "Personaalne juhendamine",
-  "Exercise technique instruction": "Harjutustehnika õpetamine",
-  "Progressive training": "Järkjärguline treeningkoormuse arendamine",
-  "Training adapted to sporting demands": "Treeningud vastavalt spordiala nõudmistele",
-  "Supervised training for 2–4 athletes with similar physical development needs.": "Juhendatud treeningud 2–4 sportlasele, kelle kehalise arengu vajadused on sarnased.",
-  "Structured group sessions": "Struktureeritud grupitreeningud",
-  "Individual technique feedback": "Individuaalne tagasiside tehnikale",
-  "Strength and explosive power development": "Jõu ja plahvatuslikkuse arendamine",
-  "Athletic movement and conditioning": "Sportlik liikumine ja üldkehaline ettevalmistus",
-  "Progressive programming": "Järkjärguliselt arenev treeningkava",
-  "ONLINE COACHING": "VEEBIPÕHINE JUHENDAMINE",
-  "ONLINE + 2 IN-PERSON SESSIONS / MONTH": "VEEBIS + 2 KOHAPEALSET TREENINGUT KUUS",
-  "ONLINE + 4 IN-PERSON SESSIONS / MONTH": "VEEBIS + 4 KOHAPEALSET TREENINGUT KUUS",
-  "Individual programming and ongoing remote guidance for athletes training independently.": "Individuaalne treeningkava ja järjepidev veebipõhine juhendamine iseseisvalt treenivatele sportlastele.",
-  "Adjustments around team training and competitions": "Kohandused vastavalt võistkonna treeningutele ja võistlustele",
-  "Exercise video feedback (up to 2 submissions/week)": "Tagasiside harjutusvideotele (kuni 2 videot nädalas)",
-  "Ongoing online coaching with regular in-person support for technique and physical development.": "Järjepidev veebipõhine juhendamine koos regulaarse kohapealse toega tehnika ja kehalise arengu jaoks.",
-  "In-person technique coaching": "Kohapealne harjutustehnika juhendamine",
-  "The highest level of individual support, with more in-person sessions and priority feedback.": "Kõige põhjalikum personaalne tugi, rohkem kohapealseid treeninguid ja eelisjärjekorras tagasiside.",
-  "Priority coaching feedback": "Eelisjärjekorras tagasiside treenerilt",
-  "Football Performance Program": "Jalgpalluri treeningprogramm",
-  "Basketball Performance Program": "Korvpalluri treeningprogramm",
-  "Volleyball Performance Program": "Võrkpalluri treeningprogramm",
-  "€59 / program": "59 € / programm",
-  "Physical preparation for football.": "Kehaline ettevalmistus jalgpalliks.",
-  "Physical preparation for basketball.": "Kehaline ettevalmistus korvpalliks.",
-  "Physical preparation for volleyball.": "Kehaline ettevalmistus võrkpalliks.",
-  "Strength and power": "Jõud ja plahvatuslikkus",
-  "Acceleration and deceleration": "Kiirendus ja pidurdus",
-  "Change of direction": "Suunamuutused",
-  "Conditioning": "Üldkehaline ettevalmistus",
-  "Lower-body strength": "Alakeha jõud",
-  "Jumping and landing capacity": "Hüppe- ja maandumisvõime",
-  "Acceleration and change of direction": "Kiirendus ja suunamuutused",
-  "Explosive power": "Plahvatuslik jõud",
-  "Strength and jumping performance": "Jõud ja hüppevõime",
-  "Landing mechanics": "Maandumistehnika",
-  "Shoulder preparation": "Õlavöötme ettevalmistus",
-  "VOLLEYBALL": "VÕRKPALL",
-  "READY-MADE TRAINING PLAN": "VALMIS TREENINGKAVA",
-  "FLAGSHIP COACHING": "PÕHIPAKETT",
-  "EXTENDED SUPPORT": "PÕHJALIKUM TUGI",
-  "REMOTE COACHING": "VEEBIPÕHINE JUHENDAMINE",
-  "Recurring monthly coaching · preview only": "Korduv kuupõhine juhendamine · ainult eelvaade",
-  "Single-session price · preview only": "Ühe treeningu hind · ainult eelvaade",
-  "CONSULTATION PREVIEW": "NÕUSTAMISE EELVAADE",
-  "MONTHLY PERFORMANCE COACHING": "KUUPÕHINE TREENINGJUHENDAMINE",
-  "Consistent coaching support.": "Järjepidev treeneri tugi.",
-  "Portrait to be added": "Portree lisatakse hiljem",
-  "My aim is to develop the physical qualities your sport requires: strength, speed, power, movement, and conditioning. Training is built around your experience, physical abilities, goals, and sporting demands.": "Minu eesmärk on arendada sinu spordialal vajalikke kehalisi võimeid: jõudu, kiirust, plahvatuslikkust, liikumisoskust ja vastupidavust. Treeningud lähtuvad sinu kogemusest, kehalistest võimetest, eesmärkidest ja spordiala nõudmistest.",
-  "I use an evidence-informed approach: relevant training principles, the athlete’s context, and regular feedback guide programming decisions. A clear plan and appropriate progressions help make training purposeful and understandable.": "Lähtun teaduspõhisest lähenemisest: treeninguotsuseid suunavad asjakohased põhimõtted, sportlase olukord ja regulaarne tagasiside. Selge plaan ja sobiv koormuse arendamine teevad treeningud eesmärgipäraseks ning arusaadavaks.",
-  "Technique instruction and ongoing communication are part of the coaching process. I want athletes to understand their training and contribute to decisions about their development.": "Tehnika õpetamine ja järjepidev suhtlus on juhendamise osa. Soovin, et sportlased mõistaksid oma treeninguid ja osaleksid enda arengut puudutavates otsustes.",
-  "For younger athletes, the emphasis is long-term physical development: building movement skills and gradually developing physical capacity. Training is adapted to the athlete’s stage of development and competition schedule.": "Nooremate sportlaste puhul on rõhk pikaajalisel kehalisel arengul: liikumisoskuste kujundamisel ja võimete järkjärgulisel arendamisel. Treeningud kohandatakse sportlase arenguetapi ja võistlusgraafikuga.",
-  "Individualized training, clear technique instruction, and regular feedback to support long-term physical development.": "Individuaalsed treeningud, selge tehnikaõpe ja regulaarne tagasiside pikaajalise kehalise arengu toetamiseks.",
-  "ABOUT THE COACH": "TUTVU TREENERIGA",
-  "Discuss your sport, training experience, and coaching needs.": "Arutame sinu spordiala, treeningkogemust ja juhendamisvajadusi.",
-  "In-person coaching": "Kohapealne juhendamine",
-  "Monthly performance coaching": "Kuupõhine treeningjuhendamine",
-  "Ready-made training plans": "Valmis treeningkavad",
-  "Individual sessions or supervised small-group training.": "Personaalsed treeningud või juhendatud väikegrupitreeningud.",
-  "Individual programming, regular reviews, and ongoing coaching support.": "Individuaalne treeningkava, regulaarsed ülevaatused ja järjepidev treeneri tugi.",
-  "Sport-specific programs for independent training.": "Spordialapõhised programmid iseseisvaks treenimiseks.",
-  "COACHING OPTIONS": "JUHENDAMISE VÕIMALUSED",
-  "Support for your training.": "Treeningvõimalused",
-  "for competitive athletes": "võistlussportlastele",
-  "EXPLORE": "TUTVU",
-  "Strength &": "Jõu- ja",
-  "conditioning": "üldkehaline treening",
-  "Individualized coaching to develop strength, speed, power, and physical readiness for your sport.": "Individuaalne juhendamine jõu, kiiruse, plahvatuslikkuse ja sinu spordialaks vajaliku kehalise valmisoleku arendamiseks.",
-  "Coaching for teams & clubs": "Juhendamine võistkondadele ja klubidele",
-  "Team physical preparation can be discussed through a consultation preview.": "Võistkonna kehalist ettevalmistust saab arutada nõustamise eelvaate kaudu.",
-  "TEAM CONSULTATION PREVIEW": "VÕISTKONNA NÕUSTAMISE EELVAADE",
-  "Strength & conditioning coaching.": "Üldkehalise ettevalmistuse juhendamine.",
-  "Individual sessions, small groups, and ongoing monthly support for competitive athletes.": "Personaalsed treeningud, väikegrupid ja järjepidev kuupõhine tugi võistlussportlastele.",
-  "IN-PERSON COACHING": "KOHAPEALNE JUHENDAMINE",
-  "Individual & small-group sessions.": "Personaalsed ja väikegrupitreeningud.",
-  "Single-session options. Individual coaching is €45 for 60 minutes; small groups are €25 per athlete, per session.": "Ühekordsed treeningud. Personaalne juhendamine maksab 45 € 60 minuti eest; väikegrupis on hind 25 € sportlase kohta treeningu eest.",
-  "READY-MADE TRAINING PLANS": "VALMIS TREENINGKAVAD",
-  "Sport-specific training plans.": "Spordialapõhised treeningkavad.",
-  "Planned strength and conditioning programs for independent training. The programs are still in development; no completed training plans, purchases, or downloads are available.": "Planeeritud üldkehalise ettevalmistuse programmid iseseisvaks treenimiseks. Programmid on veel ettevalmistamisel; valmis kavasid, ostmist ega allalaadimist ei ole saadaval.",
-  "Coaching questions.": "Küsimused juhendamise kohta.",
-  "Which coaching option should I choose?": "Millise juhendamise peaksin valima?",
-  "Choose in-person sessions for direct technique coaching. Performance Online provides programming and remote support. Hybrid adds two 60-minute in-person sessions each month; Elite adds four and priority feedback.": "Vali kohapealsed treeningud vahetuks tehnikaõppeks. Performance Online pakub treeningkava ja veebipõhist tuge. Hybrid lisab kaks 60-minutilist kohapealset treeningut kuus; Elite lisab neli ja eelisjärjekorras tagasiside.",
-  "How is assessment used in coaching?": "Kuidas hindamist juhendamisel kasutatakse?",
-  "Assessment considers sporting demands, training history, physical abilities, and goals. Hybrid includes an initial physical performance assessment and progress testing approximately every 8–12 weeks. Assessment guides programming rather than being sold as a standalone service.": "Hindamisel arvestatakse spordiala nõudmisi, treeningkogemust, kehalisi võimeid ja eesmärke. Hybrid sisaldab esmast kehalise võimekuse hindamist ning arengu testimist ligikaudu iga 8–12 nädala järel. Hindamine suunab treeningkava koostamist ega ole eraldi müüdav teenus.",
-  "Are the monthly packages subscriptions?": "Kas kuupõhised paketid on korduvad tellimused?",
-  "Online (€119/month), Hybrid (€199/month), and Elite (€299/month) are recurring monthly coaching packages. No billing or subscriptions are activated on this preview website.": "Online (119 €/kuu), Hybrid (199 €/kuu) ja Elite (299 €/kuu) on korduvad kuupõhised juhendamispaketid. Sellel eelvaateveebilehel ei ole arveldamist ega tellimusi aktiveeritud.",
-  "Can I book or buy anything now?": "Kas saan praegu midagi broneerida või osta?",
-  "No. Consultation forms are frontend previews only. They do not send enquiries, store submissions, book appointments, or take payments. Ready-made training plans are coming soon.": "Ei. Nõustamisvormid on ainult kasutajaliidese eelvaated. Need ei saada päringuid, salvesta andmeid, broneeri aegu ega võta makseid. Valmis treeningkavad on peagi tulekul.",
-  "Team coaching enquiry": "Võistkonna juhendamise päring",
-  "Discuss your sport, current training, and coaching needs. Athletes and parents or guardians are welcome.": "Arutame sinu spordiala, praeguseid treeninguid ja juhendamisvajadusi. Oodatud on sportlased ning lapsevanemad või eestkostjad.",
-  "Preview only — booking and enquiry delivery are currently unavailable.": "Ainult eelvaade — broneerimine ja päringute saatmine ei ole praegu saadaval.",
-  "Selected coaching option": "Valitud juhendamisvõimalus",
-  "Your full name": "Sinu täisnimi",
-  "Your goals, current training, and competition schedule": "Sinu eesmärgid, praegused treeningud ja võistlusgraafik",
-  "Free · 15 minutes · preview only": "Tasuta · 15 minutit · ainult eelvaade",
-  "Team coaching · consultation preview": "Võistkonna juhendamine · nõustamise eelvaade",
-  "General coaching consultation": "Üldine treeningnõustamine",
-  "Your preview is ready. Nothing has been sent or stored, and no appointment has been booked.": "Sinu eelvaade on valmis. Midagi ei ole saadetud ega salvestatud ja aega ei ole broneeritud.",
-  "Your consultation preview": "Sinu nõustamise eelvaade",
-  "Page not found.": "Lehte ei leitud.",
-  "Choose a page from the navigation or return home.": "Vali leht menüüst või naase avalehele.",
-  "RETURN HOME": "TAGASI AVALEHELE",
-  "Individualized strength and conditioning coaching for competitive athletes. In-person sessions and monthly performance coaching with Oliver Saame.": "Individuaalne üldkehaline ettevalmistus võistlussportlastele. Kohapealsed treeningud ja kuupõhine juhendamine Oliver Saamega."
+// Estonian is rendered in the HTML so the core content is available on first paint.
+const english = {
+  'Liigu põhisisu juurde': 'Skip to main content',
+  'Peamenüü': 'Main navigation',
+  'Avaleht': 'Home',
+  'Treening': 'Coaching',
+  'Treenerist': 'About',
+  'Kontakt': 'Contact',
+  'Veebilehe keel': 'Website language',
+  'Ava või sulge menüü': 'Toggle navigation',
+  'Võta ühendust': 'Enquire About Coaching',
+  'Füüsiline': 'Strength &',
+  'ettevalmistus': 'conditioning',
+  'võistlussportlastele.': 'for competitive athletes.',
+  'Individuaalne füüsiline ettevalmistus, mis lähtub sinu spordialast, treeningugraafikust ja arengueesmärkidest.': 'Individualized physical preparation designed around your sport, training schedule, and performance goals.',
+  'Individuaalne jõu- ja üldkehaline treening': 'Individual Strength & Conditioning Coaching',
+  'Sportlane jõusaalis lõuatõmmet sooritamas': 'Athlete performing a pull-up in the gym',
+  '45 € / 60-minutiline treening': '€45 / 60-minute session',
+  'Rae vald / Tallinn, Eesti': 'Rae vald / Tallinn, Estonia',
+  'Treeningu sisu lähtub sinu spordialast, kehalise arengu vajadustest, treeningukogemusest ja võistlusgraafikust.': 'Coaching is adapted to your sport, physical development needs, training experience, and competition schedule.',
+  'Jõud ja võimsus': 'Strength and power development',
+  'Kiirus ja kiirendus': 'Speed and acceleration',
+  'Plahvatuslikkus ja liikumisoskus': 'Explosiveness and athletic movement',
+  'Harjutuste tehnika ja liigutuste kvaliteet': 'Exercise technique and movement quality',
+  'Kehaliste võimete järkjärguline arendamine': 'Progressive physical development',
+  'Koormuse kohandamine sinu sporditreeningute järgi': 'Training adapted to your sporting workload',
+  'Alustamiseks võta ühendust. Leiame treeninguaja, mis sobib sinu kooli-, treeningu- ja võistlusgraafikuga.': 'Get in touch to get started. We’ll arrange sessions around your school, sport training, and competition schedule.',
+  'Kuidas treening toimub': 'How coaching works',
+  'Hinda': 'Assess',
+  'Kaardistame sinu spordiala, treeningukogemuse, kehalised võimed, praeguse koormuse ja arengueesmärgid.': 'We review your sport, training history, physical abilities, current workload, and development goals.',
+  'Kavanda': 'Plan',
+  'Seame treeningu eesmärgid ja kavandame treeningud sinu kooli-, võistkonna treeningu- ja võistlusgraafiku järgi.': 'We set training priorities and plan sessions around school, team training, and competition.',
+  'Treeni': 'Train',
+  'Arendame juhendatud treeningutel samm-sammult jõudu, kiirust, võimsust ja liigutuste kvaliteeti.': 'We develop strength, speed, power, and movement quality through supervised training that progresses over time.',
+  'Vaata üle ja kohanda': 'Review & Adapt',
+  'Jälgime arengut ning kohandame treeningut tulemuste, koormusele reageerimise, võistlusgraafiku ja taastumise järgi.': 'We review progress and adjust training based on performance, your response to training, competition demands, and recovery.',
+  'Sinu treener': 'Your coach',
+  'Olen jalgpallitreener ja üldkehalise ettevalmistuse juhendaja. Töötan eri alade võistlussportlastega ning keskendun eeskätt 13–18-aastaste noorte pikaajalisele kehalisele arengule. Treeningule on oodatud nii jalgpallurid, korvpallurid ja võrkpallurid kui ka teiste alade sportlased.': 'My background is in football coaching and strength and conditioning. I work with competitive athletes across sports, with a focus on long-term physical development for ages 13–18. I welcome athletes from football, basketball, volleyball, and other sports.',
+  'Lähtun teaduspõhistest treeningupõhimõtetest ja sportlase tagasisidest. Kohandan harjutusi ja koormust vastavalt sportlase arenguetapile ning sellele, kuidas ta treeningutest ja võistlustest taastub.': 'I take an evidence-informed approach and use athlete feedback to guide my decisions. I adapt exercises and workload to each athlete’s stage of development and how they recover from training and competition.',
+  'Kvalifikatsioonid': 'Qualifications',
+  'UEFA B diplom': 'UEFA B Diploma',
+  'Jalgpallitreeneri kvalifikatsioon': 'Football coaching qualification',
+  'IUSCA 2. taseme üldkehalise ettevalmistuse tunnistus': 'IUSCA Level 2 Certificate in Strength and Conditioning',
+  'Soovid treeninguga alustada?': 'Ready to start training?',
+  'Kirjuta mulle oma spordialast, treeningugraafikust ja arengueesmärkidest. Arutame, kuidas individuaalne jõu- ja üldkehaline treening sinu kavasse sobiks.': 'Tell me about your sport, training schedule, and performance goals. We’ll discuss how individual S&C coaching could fit into your training.',
+  'Treeninguajad lepime pärast esimest kontakti isiklikult kokku. Kirjutada võivad nii sportlased kui ka lapsevanemad ja eestkostjad.': 'We arrange session times personally after your initial enquiry. Athletes, parents, and guardians are welcome to get in touch.',
+  'Vorm on eelvaateks. Päringu saatmiseks kirjuta ülalolevale e-posti aadressile.': 'This form is for preview only. To send an enquiry, use the email address above.',
+  'Nimi': 'Name',
+  'E-posti aadress': 'Email',
+  'Spordiala': 'Sport',
+  'Sportlase vanus': 'Athlete’s age',
+  'Mida soovid arendada? (vabatahtlik)': 'What would you like to improve? (optional)',
+  'Olen lapsevanem või eestkostja ja kirjutan sportlase nimel': 'I am a parent or guardian enquiring on behalf of an athlete',
+  'Kui kirjutad sportlase nimel, kasuta enda nime ja e-posti aadressi.': 'If you’re enquiring on behalf of an athlete, use your own name and email address.',
+  'Vaata päringu eelvaadet': 'Preview enquiry',
+  'Päringu eelvaade': 'Enquiry preview',
+  'Päringut ei saadetud. Saatmiseks kasuta ülalolevat e-posti aadressi.': 'Your enquiry hasn’t been sent. Use the email address above to send it.',
+  'Jõu- ja üldkehaline treening · Rae vald / Tallinn': 'Strength & conditioning coaching · Rae vald / Tallinn',
+  'Jõu- ja üldkehaline treening Rae vallas ja Tallinnas | SAAME PERFORMANCE': 'Strength & Conditioning in Rae vald and Tallinn | SAAME PERFORMANCE',
+  'SAAME PERFORMANCE pakub individuaalset jõu- ja üldkehalist treeningut võistlussportlastele Rae vallas ja Tallinnas. 60-minutiline treening maksab 45 €.': 'SAAME PERFORMANCE offers individual strength and conditioning coaching for competitive athletes in Rae vald and Tallinn, Estonia. €45 per 60-minute session.'
 };
+
 let language = 'et';
 try {
   if (localStorage.getItem('saame-language') === 'en') language = 'en';
 } catch {}
-const originalText=new WeakMap();const originalAttributes=new WeakMap();
-function translateText(text){const key=text.trim(),value=estonian[key];return value===undefined?text:text.replace(key,value);}
-function localize(){document.documentElement.lang=language;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(node.parentElement.closest('script,style,[data-no-translate]'))continue;if(!originalText.has(node))originalText.set(node,node.nodeValue);const source=originalText.get(node);const target=language==='et'?translateText(source):source;if(node.nodeValue!==target)node.nodeValue=target;}
- document.querySelectorAll('[aria-label],[placeholder],img[alt]').forEach(el=>{if(!originalAttributes.has(el)){const values={};for(const attr of ['aria-label','placeholder','alt'])if(el.hasAttribute(attr))values[attr]=el.getAttribute(attr);originalAttributes.set(el,values);}for(const [attr,source]of Object.entries(originalAttributes.get(el))){const target=language==='et'?translateText(source):source;if(el.getAttribute(attr)!==target)el.setAttribute(attr,target);}});
- document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
- const page=location.hash.slice(1).split('/')[0]||'home';const title={coaching:'Coaching',plans:'Training Plans',about:'About',contact:'Contact',home:'Athlete Performance'}[page]||'Athlete Performance';document.title=(language==='et'?translateText(title):title)+' — SAAME PERFORMANCE';const meta=document.querySelector('meta[name="description"]');const description='Individualized strength and conditioning coaching for competitive athletes. In-person sessions and monthly performance coaching with Oliver Saame.';meta.content=language==='et'?translateText(description):description;
+
+const originalText = new WeakMap();
+const originalAttributes = new WeakMap();
+const siteTitle = document.title;
+const siteDescription = document.querySelector('meta[name="description"]');
+const originalDescription = siteDescription.content;
+const languageButtons = document.querySelectorAll('[data-language]');
+
+function translateText(text) {
+  const key = text.trim();
+  return language === 'en' && Object.hasOwn(english, key) ? text.replace(key, english[key]) : text;
 }
-document.addEventListener('click',event=>{const button=event.target.closest('[data-language]');if(!button)return;language=button.dataset.language;try{localStorage.setItem('saame-language',language);}catch{}localize();});
-// New route content, cart updates, and form feedback are translated as they render.
-new MutationObserver(()=>localize()).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+function localize() {
+  document.documentElement.lang = language;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement.closest('script, style, [data-no-translate]')) continue;
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    const text = translateText(originalText.get(node));
+    if (node.nodeValue !== text) node.nodeValue = text;
+  }
+
+  for (const element of document.querySelectorAll('[aria-label], img[alt]')) {
+    const attribute = element.hasAttribute('aria-label') ? 'aria-label' : 'alt';
+    if (!originalAttributes.has(element)) originalAttributes.set(element, element.getAttribute(attribute));
+    element.setAttribute(attribute, translateText(originalAttributes.get(element)));
+  }
+
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  }
+  document.title = translateText(siteTitle);
+  siteDescription.content = translateText(originalDescription);
+}
+
+for (const button of languageButtons) {
+  button.addEventListener('click', () => {
+    language = button.dataset.language;
+    try {
+      localStorage.setItem('saame-language', language);
+    } catch {}
+    localize();
+  });
+}
+localize();
+document.querySelector('.languages').hidden = false;
