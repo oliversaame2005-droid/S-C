@@ -23,6 +23,6 @@ The enquiry form creates an on-page preview. Visitors can send an enquiry direct
 
 ## Assets and previous releases
 
-Fonts and artwork are served locally. The WebP hero features football, volleyball, and basketball athletes. The gym image comes from the codewithsadee/fitlife template. The coach block uses a neutral portrait illustration.
+Fonts and artwork are served locally. The WebP hero features football, volleyball, and basketball athletes. The gym image comes from the codewithsadee/fitlife template. The About section uses Oliver Saame’s supplied portrait.
 
 The latest multi-service catalogue, copy, and layouts are preserved in Git at `a944917`. Use `git show a944917:app.js` to inspect the service data and cards, with the matching translations and styles in `i18n.js` and `style.css` at that revision. The older concept code is retained in `archive/`. The active site loads neither version.

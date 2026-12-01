@@ -215,15 +215,15 @@ html[lang="et"] .hero h1 em { font-size: .78em; }
 .process-grid p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 
 .about-section { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 9%; align-items: center; }
-.portrait-placeholder {
-  display: grid;
-  min-height: 350px;
-  border: 1px solid #cacdc0;
-  padding: 22px;
-  background: #ecece5;
-  color: #777c6e;
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 72%;
+  background: #292c29;
 }
-.portrait-inner { display: grid; place-items: center; border: 1px dashed #bec3b4; }
 .about-copy h2 { margin-top: 14px; }
 .about-copy p { max-width: 62ch; margin: 18px 0; color: var(--muted); }
 .qualifications { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -347,7 +347,6 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   .process-grid { gap: 24px 18px; }
   .process-grid h3 { font-size: 23px; }
   .about-section, .contact-section { gap: 26px; }
-  .portrait-placeholder { display: none; }
   .cta-section { display: block; padding: 45px 6%; }
   .cta-section .button { margin-top: 20px; }
   .footer-top { flex-wrap: wrap; justify-content: start; }
