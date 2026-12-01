@@ -45,7 +45,7 @@ const english = {
   'Küsi treeningkava kohta': 'Enquire About a Training Program',
   'Veebipõhine S&C juhendamine': 'Online S&C Coaching',
   'Sportlane vaatab jõusaalis telefonist oma treeningkava': 'Athlete reviewing a workout on a phone at the gym',
-  'Küsi hinda': 'Enquire for pricing',
+  '99 € kuus': '€99 per month',
   'Individuaalne jõu- ja üldkehalise ettevalmistuse kaugjuhendamine võistlussportlastele. Jälgin sinu arengut, annan regulaarselt tagasisidet ja kohandan treeninguid.': 'Individualized remote strength and conditioning coaching for competitive athletes, with ongoing support, progress monitoring, and training adjustments.',
   'Individuaalne jõu- ja üldkehalise ettevalmistuse kava': 'Individualized strength and conditioning programming',
   'Treeningute sobitamine spordiala ja võistlusgraafikuga': 'Training adapted to your sport and competition schedule',

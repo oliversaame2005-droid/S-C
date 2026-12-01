@@ -1,6 +1,6 @@
 # SAAME PERFORMANCE
 
-Static, bilingual coaching site for Oliver Saame. It presents 1-on-1 coaching at €45 per 60-minute session, small-group coaching at €25 per athlete per session, a one-time individual training program at €49, and online coaching with pricing available by enquiry.
+Static, bilingual coaching site for Oliver Saame. It presents 1-on-1 coaching at €45 per 60-minute session, small-group coaching at €25 per athlete per session, a one-time individual training program at €49, and online coaching at €99 per month.
 
 ## Run and validate
 
