@@ -3,6 +3,6 @@
 // If only contactEmail is configured, requests open an email draft for the visitor to send.
 window.saameConfig = {
   formEndpoint: '',
-  contactEmail: 'SCBYSAAME@GMAIL.COM',
+  contactEmail: 'saameperformance@gmail.com',
   contactEmailIsPlaceholder: true
 };

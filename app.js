@@ -55,11 +55,13 @@ navigation.closest('header').classList.add('menu-enabled');
 // Local preview only. The disabled fieldset in the HTML prevents a native
 // submission until this handler is installed, including when scripts fail.
 const form = document.querySelector('#contact-form');
+const serviceField = form.elements.service;
 const preview = document.querySelector('#request-preview');
 const previewFields = document.querySelector('#preview-fields');
 const previewGuardian = document.querySelector('#preview-guardian');
 const result = document.querySelector('#form-result');
 const previewLabels = {
+  service: 'Teenus',
   name: 'Nimi',
   email: 'E-posti aadress',
   sport: 'Spordiala',
@@ -67,9 +69,18 @@ const previewLabels = {
   message: 'Mida soovid arendada? (vabatahtlik)'
 };
 
+document.querySelector('#coaching').addEventListener('click', event => {
+  const enquiry = event.target.closest('[data-enquiry-service]');
+  if (!enquiry || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  serviceField.value = enquiry.dataset.enquiryService;
+  serviceField.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
+  const serviceLabel = serviceField.selectedOptions[0].firstChild;
+  data.set('service', originalText.get(serviceLabel) ?? serviceLabel.textContent);
   previewFields.replaceChildren();
 
   for (const [field, label] of Object.entries(previewLabels)) {
@@ -78,7 +89,7 @@ form.addEventListener('submit', event => {
     const term = document.createElement('dt');
     term.textContent = label;
     const description = document.createElement('dd');
-    description.dataset.noTranslate = '';
+    if (field !== 'service') description.dataset.noTranslate = '';
     description.textContent = value;
     previewFields.append(term, description);
   }

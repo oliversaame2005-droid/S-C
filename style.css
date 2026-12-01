@@ -36,7 +36,7 @@ body {
   line-height: 1.65;
 }
 a { color: inherit; text-decoration: none; }
-button, input, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--button-red); outline-offset: 4px; }
 [tabindex="-1"]:focus { outline-offset: -4px; }
@@ -175,13 +175,15 @@ html[lang="et"] .hero h1 em { font-size: .78em; }
 .section { padding: 76px 5%; }
 .section-heading { margin-bottom: 34px; }
 .section h2 { font-size: clamp(38px, 5vw, 56px); letter-spacing: -.5px; }
+.services { display: grid; gap: clamp(24px, 4vw, 48px); }
 .card {
   border: 1px solid #d7d7ce;
   background: #f9f8f4;
 }
 .service {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --service-padding: clamp(22px, 3.5vw, 46px);
 }
 .card-image { position: relative; min-height: 270px; overflow: hidden; background: #292c29; }
 .card-image img {
@@ -193,13 +195,24 @@ html[lang="et"] .hero h1 em { font-size: .78em; }
   transition: transform .4s;
 }
 .card:hover img { transform: scale(1.04); }
-.card-body { padding: clamp(22px, 3.5vw, 46px); }
+.card-body { padding: var(--service-padding); }
+.card-body h3 { font-size: clamp(30px, 3.5vw, 44px); }
 .card-body p { margin: 0 0 16px; }
-.card-body .offer-price { font-size: 22px; font-weight: 700; margin-bottom: 3px; }
+.card-body .offer-price { font-size: 22px; line-height: 1.25; font-weight: 700; margin: 12px 0 8px; }
 .card-meta { color: var(--muted); font-size: 13px; font-weight: 700; }
 .inclusions { margin: 18px 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .inclusions li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14px; }
 .inclusions li::before { content: '+'; position: absolute; left: 0; color: var(--button-red); font-weight: 700; }
+.online-process { grid-column: 1 / -1; padding: 18px var(--service-padding); border-top: 1px solid var(--line); }
+.online-process summary { width: fit-content; cursor: pointer; font-size: 14px; font-weight: 700; }
+.online-process summary::marker { color: var(--button-red); }
+.online-process summary:hover { color: var(--button-red); }
+.online-steps { display: grid; gap: 16px; padding: 0; margin: 20px 0; list-style: none; }
+.online-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.online-steps .process-number { margin: 0; }
+.online-steps h4 { margin: 0 0 2px; font-size: 16px; }
+.online-steps p { margin: 0; color: var(--muted); font-size: 14px; }
+.online-distinction { margin: 0; font-size: 14px; font-weight: 700; }
 
 .coaching-process { border-block: 1px solid var(--line); }
 .process-grid {
@@ -259,7 +272,7 @@ html[lang="et"] .hero h1 em { font-size: .78em; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 label { display: block; margin: 16px 0 6px; font-size: 14px; }
-input:not([type="checkbox"]), textarea {
+input:not([type="checkbox"]), select, textarea {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
@@ -277,7 +290,8 @@ textarea { display: block; min-height: 110px; resize: vertical; }
 #preview-fields { margin: 14px 0 0; font-size: 14px; }
 #preview-fields dt { font-weight: 700; }
 #preview-fields dd { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-#preview-fields dd:last-child, #request-preview .form-note { margin-bottom: 0; }
+#preview-fields dd:last-child { margin-bottom: 0; }
+#request-preview .email-link { display: inline-block; margin-top: 14px; font-size: 14px; }
 
 footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding-bottom: 30px; }
@@ -289,6 +303,10 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   header { gap: 16px; }
   nav { gap: 18px; }
   header .small { display: none; }
+}
+@media (min-width: 801px) {
+  .service-reversed .card-image { grid-area: 1 / 2; }
+  .service-reversed .card-body { grid-area: 1 / 1; }
 }
 @media (max-width: 800px) {
   .hero { display: flex; flex-direction: column; min-height: 0; }
@@ -305,6 +323,8 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   .hero-content { padding: 55px 6% 20px; }
   .hero h1 { font-size: clamp(59px, 9vw, 78px); }
   .section { padding: 55px 5%; }
+  .service { grid-template-columns: minmax(0, 1fr); }
+  .card-image { min-height: 0; aspect-ratio: 3 / 2; }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-section, .contact-section { gap: 6%; }
 }
@@ -342,8 +362,7 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   html[lang="et"] .hero h1 { font-size: clamp(38px, 11vw, 61px); }
   .hero p, .card-body p, .about-copy p, .contact-heading p, .cta-section p { font-size: 15px; }
   .section-heading { margin-bottom: 24px; }
-  .service, .about-section, .contact-section, .form-grid { grid-template-columns: minmax(0, 1fr); }
-  .card-image { min-height: 205px; }
+  .about-section, .contact-section, .form-grid { grid-template-columns: minmax(0, 1fr); }
   .process-grid { gap: 24px 18px; }
   .process-grid h3 { font-size: 23px; }
   .about-section, .contact-section { gap: 26px; }
