@@ -19,10 +19,10 @@ Home, Coaching, About, and Contact use native section links. The homepage includ
 
 The HTML contains the default Estonian content. `i18n.js` switches the page and metadata to English and stores only the language preference in `localStorage`. Form fields stay in place when the language changes.
 
-The enquiry form creates an on-page preview. Visitors can send an enquiry directly via **saame.sc@gmail.com**. The form itself sends no requests, saves no submissions, and makes no bookings. For direct form delivery, a configured endpoint and reliable delivery confirmation would be required.
+The enquiry form creates an on-page preview. Visitors can send an enquiry directly via **saameperformance@gmail.com**. The form itself sends no requests, saves no submissions, and makes no bookings. For direct form delivery, a configured endpoint and reliable delivery confirmation would be required.
 
 ## Assets and previous releases
 
-Fonts and artwork are served locally. The hero uses a WebP version of the same football image. The gym image comes from the codewithsadee/fitlife template. The coach block uses a neutral portrait illustration.
+Fonts and artwork are served locally. The WebP hero features football, volleyball, and basketball athletes. The gym image comes from the codewithsadee/fitlife template. The coach block uses a neutral portrait illustration.
 
 The latest multi-service catalogue, copy, and layouts are preserved in Git at `a944917`. Use `git show a944917:app.js` to inspect the service data and cards, with the matching translations and styles in `i18n.js` and `style.css` at that revision. The older concept code is retained in `archive/`. The active site loads neither version.

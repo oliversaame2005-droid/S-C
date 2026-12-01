@@ -134,15 +134,15 @@ nav a[aria-current]::after {
 .hero-photo {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 59%;
-  background: url('assets/soccer-performance.webp') 63% center / cover no-repeat;
+  width: min(86%, 1540px);
+  background: url('assets/athlete-performance-hero.webp') right 15% / cover no-repeat;
   filter: grayscale(1);
 }
 .hero-photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #141514, transparent 70%), linear-gradient(0deg, #0008, transparent 50%);
+  background: linear-gradient(90deg, #141514, #14151499 28%, transparent 58%), linear-gradient(0deg, #0008, transparent 50%);
 }
 .hero-content { position: relative; padding: 64px 5% 60px; max-width: 900px; }
 .eyebrow {
@@ -291,10 +291,18 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   header .small { display: none; }
 }
 @media (max-width: 800px) {
-  .hero { min-height: 565px; }
-  .hero-photo { width: 100%; opacity: .55; background-position: 65% center; }
-  .hero-photo::after { background: linear-gradient(90deg, #141514e6, #14151420); }
-  .hero-content { padding: 55px 6%; }
+  .hero { display: flex; flex-direction: column; min-height: 0; }
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 1.4;
+    max-height: 430px;
+    background-position: right center;
+  }
+  .hero-photo::after { background: linear-gradient(180deg, #141514, transparent 18%); }
+  .hero-content { padding: 55px 6% 20px; }
   .hero h1 { font-size: clamp(59px, 9vw, 78px); }
   .section { padding: 55px 5%; }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -329,8 +337,6 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
   .actions, .languages { gap: 5px; }
   .language-button { min-width: 34px; justify-content: center; padding: 4px; }
   .language-button span { display: none; }
-  .hero { min-height: 515px; }
-  .hero-photo { background-position: 88% center; }
   .hero-content { padding-top: 45px; }
   .hero h1 { font-size: clamp(40px, 12vw, 67px); }
   html[lang="et"] .hero h1 { font-size: clamp(38px, 11vw, 61px); }
