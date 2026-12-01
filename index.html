@@ -7,10 +7,10 @@
   <meta name="description" content="SAAME PERFORMANCE pakub võistlussportlastele individuaal- ja grupitreeninguid Rae vallas ja Tallinnas, personaalseid treeningkavasid ning veebijuhendamist.">
   <title>Jõu- ja üldkehaline treening Rae vallas ja Tallinnas | SAAME PERFORMANCE</title>
   <link rel="icon" href="assets/saame-icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=release-12">
+  <link rel="stylesheet" href="style.css?v=release-13">
   <link rel="preload" href="assets/athlete-performance-hero.webp" as="image">
-  <script defer src="i18n.js?v=release-12"></script>
-  <script defer src="app.js?v=release-12"></script>
+  <script defer src="i18n.js?v=release-13"></script>
+  <script defer src="app.js?v=release-13"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Liigu põhisisu juurde</a>
@@ -273,9 +273,13 @@
         <p>Kirjutada võivad nii sportlased kui ka lapsevanemad ja eestkostjad. Kohapealsete treeningute ajad lepime kokku pärast esimest kontakti.</p>
         <a class="email-link" href="mailto:saameperformance@gmail.com">saameperformance@gmail.com</a>
       </div>
-      <form id="contact-form" aria-labelledby="contact-title" aria-describedby="preview-note">
-        <p id="preview-note" class="preview-mode">Vorm on eelvaateks. Päringu saatmiseks kirjuta ülalolevale e-posti aadressile.</p>
+      <form id="contact-form" action="https://formsubmit.co/ajax/saameperformance@gmail.com" method="post" aria-labelledby="contact-title" aria-describedby="contact-note">
+        <p id="contact-note" class="contact-note">Päringu edastab FormSubmit. Vastan sinu märgitud e-posti aadressile.</p>
+        <noscript><p class="form-note">Vormi saatmiseks luba JavaScript või kirjuta ülalolevale e-posti aadressile.</p></noscript>
         <fieldset disabled>
+          <input type="hidden" name="_subject" value="SAAME PERFORMANCE | Uus päring">
+          <input type="hidden" name="_url" value="https://oliversaame2005-droid.github.io/S-C/">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
           <label for="service">Teenus</label>
           <select id="service" name="service">
             <option value="general">Üldine päring</option>
@@ -292,17 +296,11 @@
           </div>
           <label for="message">Mida soovid arendada? (vabatahtlik)</label>
           <textarea id="message" name="message" maxlength="2000"></textarea>
-          <label class="checkbox-label" for="guardian"><input id="guardian" name="guardian" type="checkbox"> <span>Olen lapsevanem või eestkostja ja kirjutan sportlase nimel</span></label>
+          <label class="checkbox-label" for="guardian"><input id="guardian" name="guardian" value="Jah" type="checkbox"> <span>Olen lapsevanem või eestkostja ja kirjutan sportlase nimel</span></label>
           <p class="form-note">Kui kirjutad sportlase nimel, kasuta enda nime ja e-posti aadressi.</p>
-          <button class="button" type="submit">Vaata päringu eelvaadet</button>
+          <button class="button" type="submit">Saada päring</button>
         </fieldset>
         <p id="form-result" role="status"></p>
-        <section id="request-preview" aria-labelledby="preview-title" hidden>
-          <h3 id="preview-title">Päringu eelvaade</h3>
-          <dl id="preview-fields"></dl>
-          <p id="preview-guardian" class="form-note" hidden>Olen lapsevanem või eestkostja ja kirjutan sportlase nimel</p>
-          <a class="email-link" href="mailto:saameperformance@gmail.com">Saada päring e-posti teel</a>
-        </section>
       </form>
     </section>
   </main>

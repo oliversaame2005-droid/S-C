@@ -51,57 +51,63 @@ window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 navigation.closest('header').classList.add('menu-enabled');
 
-// Local preview only. The disabled fieldset in the HTML prevents a native
-// submission until this handler is installed, including when scripts fail.
+// The fieldset stays disabled until the in-page submission handler is ready.
 const form = document.querySelector('#contact-form');
 const serviceField = form.elements.service;
-const preview = document.querySelector('#request-preview');
-const previewFields = document.querySelector('#preview-fields');
-const previewGuardian = document.querySelector('#preview-guardian');
+const formFields = form.querySelector('fieldset');
 const result = document.querySelector('#form-result');
-const previewLabels = {
-  service: 'Teenus',
-  name: 'Nimi',
-  email: 'E-posti aadress',
-  sport: 'Spordiala',
-  age: 'Sportlase vanus',
-  message: 'Mida soovid arendada? (vabatahtlik)'
-};
+const deliveryError = 'Päringu saatmist ei õnnestunud kinnitada. Proovi uuesti või kirjuta ülalolevale e-posti aadressile.';
+
+function showFormStatus(message, state) {
+  result.textContent = message;
+  result.dataset.state = state;
+  localize();
+}
 
 document.querySelector('#coaching').addEventListener('click', event => {
   const enquiry = event.target.closest('[data-enquiry-service]');
-  if (!enquiry || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!enquiry || formFields.disabled || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   serviceField.value = enquiry.dataset.enquiryService;
   serviceField.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (formFields.disabled) return;
+
   const data = new FormData(form);
   const serviceLabel = serviceField.selectedOptions[0].firstChild;
   data.set('service', originalText.get(serviceLabel) ?? serviceLabel.textContent);
-  previewFields.replaceChildren();
+  formFields.disabled = true;
+  showFormStatus('Saadan päringut…', 'pending');
 
-  for (const [field, label] of Object.entries(previewLabels)) {
-    const value = data.get(field)?.trim();
-    if (!value) continue;
-    const term = document.createElement('dt');
-    term.textContent = label;
-    const description = document.createElement('dd');
-    if (field !== 'service') description.dataset.noTranslate = '';
-    description.textContent = value;
-    previewFields.append(term, description);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(data)),
+      signal: AbortSignal.timeout(20000)
+    });
+    const reply = await response.json();
+
+    // FormSubmit can return HTTP 200 with success set to the string "false".
+    if (response.ok && String(reply?.success) === 'true') {
+      form.reset();
+      showFormStatus('Päring saadetud. Vastan sulle e-posti teel.', 'success');
+    } else if (response.ok && /needs activation/i.test(reply?.message ?? '')) {
+      showFormStatus('Vorm ootab e-posti aadressi kinnitamist. Vajadusel kirjuta otse ülalolevale aadressile.', 'error');
+    } else {
+      showFormStatus(deliveryError, 'error');
+    }
+  } catch {
+    showFormStatus(deliveryError, 'error');
+  } finally {
+    formFields.disabled = false;
   }
-
-  previewGuardian.hidden = !data.has('guardian');
-  preview.hidden = false;
-  result.textContent = 'Päringut ei saadetud. Saatmiseks kasuta ülalolevat e-posti aadressi.';
-  localize();
 });
 
 form.addEventListener('input', () => {
-  preview.hidden = true;
-  previewFields.replaceChildren();
   result.textContent = '';
+  delete result.dataset.state;
 });
-form.querySelector('fieldset').disabled = false;
+formFields.disabled = false;

@@ -256,7 +256,7 @@ html[lang="et"] .hero h1 em { font-size: .78em; }
 .contact-heading p { max-width: 42ch; color: var(--muted); }
 .email-link { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .email-link:hover { color: var(--button-red); }
-.preview-mode {
+.contact-note {
   margin: 0;
   padding: 0 0 14px;
   border-bottom: 1px solid var(--line);
@@ -279,13 +279,8 @@ textarea { display: block; min-height: 110px; resize: vertical; }
 .checkbox-label input { width: 17px; height: 17px; margin: 3px 0 0; flex-shrink: 0; accent-color: var(--button-red); }
 .form-note, #form-result { font-size: 13px; color: var(--muted); }
 #form-result:empty { margin: 0; }
-#request-preview { padding: 20px; border: 1px solid var(--line); }
-#preview-title { font-size: 28px; }
-#preview-fields { margin: 14px 0 0; font-size: 14px; }
-#preview-fields dt { font-weight: 700; }
-#preview-fields dd { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-#preview-fields dd:last-child { margin-bottom: 0; }
-#request-preview .email-link { display: inline-block; margin-top: 14px; font-size: 14px; }
+#form-result[data-state="error"] { color: var(--button-red); }
+#contact-form .button:disabled { opacity: .65; cursor: not-allowed; }
 
 footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding-bottom: 30px; }
