@@ -29,9 +29,8 @@ function updateNavigation() {
   let destination;
 
   if (legacyPages.includes(page)) destination = detail === 'team' ? 'contact' : 'coaching';
-  if (detail && (page === 'coaching' || page === 'contact')) {
-    destination = page === 'coaching' && detail === 'process' ? 'process' : page;
-  }
+  if (page === 'process') destination = 'coaching';
+  if (detail && (page === 'coaching' || page === 'contact')) destination = page;
 
   if (destination) {
     history.replaceState(null, '', '#' + destination);
@@ -40,7 +39,7 @@ function updateNavigation() {
 
   const active = destination || (page === 'main' ? 'home' : page) || 'home';
   for (const link of navLinks) {
-    if (link.hash === '#' + active || (active === 'process' && link.hash === '#coaching')) {
+    if (link.hash === '#' + active) {
       link.setAttribute('aria-current', 'location');
     } else {
       link.removeAttribute('aria-current');

@@ -15,7 +15,7 @@ The development server listens on port 3000 unless `PORT` is set. GitHub Pages c
 
 ## Site and enquiries
 
-Home, Coaching, About, and Contact use native section links. The homepage includes the four-stage in-person coaching process and a collapsible five-step online coaching explanation. Old links to the catalogue, shop, and consultation variants resolve to Coaching, the coaching process, or Contact as appropriate.
+Home, Coaching, About, and Contact use native section links. Each service has a collapsible five-step explanation. Old links to the catalogue, standalone coaching process, shop, and consultation variants resolve to Coaching or Contact as appropriate.
 
 The HTML contains the default Estonian content. `i18n.js` switches the page and metadata to English and stores only the language preference in `localStorage`. Form fields stay in place when the language changes.
 
