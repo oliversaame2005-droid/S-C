@@ -19,7 +19,7 @@ Home, Coaching, About, and Contact use native section links. Each service has a 
 
 The HTML contains the default Estonian content. `i18n.js` switches the page and metadata to English and stores only the language preference in `localStorage`. Form fields stay in place when the language changes.
 
-Each service link preselects the relevant option in the enquiry form. The form uses [FormSubmit](https://formsubmit.co/) to forward enquiries to **saameperformance@gmail.com**. The first test submission from the published site triggers an activation email. The mailbox owner must use its **Activate Form** link, then send another test enquiry and check the inbox to verify delivery. The website also offers a direct email link.
+Each service link preselects the relevant option in the enquiry form. The browser submits the form directly to [FormSubmit](https://formsubmit.co/), which handles verification and forwards enquiries to **saameperformance@gmail.com**. If FormSubmit requests activation, the mailbox owner must use the **Activate Form** link from its email, then send another test enquiry and check the inbox to verify delivery. The website also offers a direct email link.
 
 ## Assets and previous releases
 
