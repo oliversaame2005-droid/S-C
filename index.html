@@ -7,10 +7,10 @@
   <meta name="description" content="SAAME PERFORMANCE pakub võistlussportlastele individuaal- ja grupitreeninguid Rae vallas ja Tallinnas, personaalseid treeningkavasid ning veebijuhendamist.">
   <title>Jõu- ja üldkehaline treening Rae vallas ja Tallinnas | SAAME PERFORMANCE</title>
   <link rel="icon" href="assets/saame-icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=release-14">
+  <link rel="stylesheet" href="style.css?v=release-15">
   <link rel="preload" href="assets/athlete-performance-hero.webp" as="image">
-  <script defer src="i18n.js?v=release-14"></script>
-  <script defer src="app.js?v=release-14"></script>
+  <script defer src="i18n.js?v=release-15"></script>
+  <script defer src="app.js?v=release-15"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Liigu põhisisu juurde</a>
@@ -273,12 +273,13 @@
         <p>Kirjutada võivad nii sportlased kui ka lapsevanemad ja eestkostjad. Kohapealsete treeningute ajad lepime kokku pärast esimest kontakti.</p>
         <a class="email-link" href="mailto:saameperformance@gmail.com">saameperformance@gmail.com</a>
       </div>
-      <form id="contact-form" action="https://formsubmit.co/saameperformance@gmail.com" method="post" aria-labelledby="contact-title" aria-describedby="contact-note">
-        <p id="contact-note" class="contact-note">Pärast saatmist avaneb FormSubmiti leht. Vajadusel läbi seal turvakontroll. Vastan sinu märgitud e-posti aadressile.</p>
-        <fieldset>
-          <input type="hidden" name="_subject" value="SAAME PERFORMANCE | Uus päring">
-          <input type="hidden" name="_url" value="https://oliversaame2005-droid.github.io/S-C/">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="post" aria-labelledby="contact-title" aria-describedby="contact-note">
+        <p id="contact-note" class="contact-note">Veebivorm pole praegu saadaval. Päringu saad saata e-postiga.</p>
+        <fieldset disabled hidden>
+          <input type="hidden" name="access_key" value="60633fc8-9894-4bc3-bcee-c4148a71c000">
+          <input type="hidden" name="subject" value="SAAME PERFORMANCE | Uus päring">
+          <input type="hidden" name="from_name" value="SAAME PERFORMANCE">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
           <label for="service">Teenus</label>
           <select id="service" name="service">
             <option value="general">Üldine päring</option>
@@ -299,6 +300,7 @@
           <p class="form-note">Kui kirjutad sportlase nimel, kasuta enda nime ja e-posti aadressi.</p>
           <button class="button" type="submit">Saada päring</button>
         </fieldset>
+        <p id="form-result" role="status"></p>
       </form>
     </section>
   </main>
