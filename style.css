@@ -389,6 +389,5 @@ footer { border-top: 1px solid var(--line); padding: 36px 5% 24px; }
 .legal-page h1 { font-size: clamp(42px, 7vw, 72px); }
 .legal-page h2 { font-size: clamp(27px, 4vw, 36px); }
 .legal-page section { margin-top: 34px; }
-.legal-draft { color: var(--muted); font-weight: 700; }
 .legal-page a { text-decoration: underline; text-underline-offset: .2em; }
 .legal-page li + li { margin-top: 6px; }

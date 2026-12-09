@@ -161,7 +161,6 @@ const english = {
   'Sinu õigused': 'Your rights',
   'Privaatsustingimused | SAAME PERFORMANCE': 'Privacy Policy | SAAME PERFORMANCE',
   'SAAME PERFORMANCE privaatsustingimused. Kuidas käsitleme treeningupäringuid ja isikuandmeid.': 'SAAME PERFORMANCE privacy policy. How coaching enquiries and personal data are handled.',
-  'Ülevaatamiseks koostatud eelnõu': 'Draft for review',
   'Individuaalne jõu- ja üldkehaline treening: 45 € / 60 min.': 'Individual S&C Coaching: €45 / 60-minute session.',
   'Väikese grupi jõu- ja üldkehaline treening: 25 € sportlase kohta / 60 min. Grupis on 2–4 sobivat osalejat.': 'Small Group S&C Coaching: €25 per athlete / 60-minute session. Groups have 2–4 suitable participants.',
   'Veebipõhine S&C juhendamine: 99 € kuus. Kohapealsed treeningud lepitakse kokku eraldi.': 'Online S&C Coaching: €99/month. In-person sessions are arranged separately.',
